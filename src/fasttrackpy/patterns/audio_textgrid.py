@@ -99,6 +99,7 @@ def process_audio_textgrid(
         n_formants: int = 4,
         window_length: float = 0.025,
         time_step: float = 0.002,
+        max_number_of_formants: float = 5.5,
         pre_emphasis_from: float = 50,
         pitch_floor: float = 75,
         smoother: Smoother = Smoother(),
@@ -130,6 +131,8 @@ def process_audio_textgrid(
             Defaults to 0.025.
         time_step (float, optional): Time step of the formant analyusis window. 
             Defaults to 0.002.
+        max_number_of_formants (float, optional): The order of the LPC analysis.
+            Should be a multiple of 0.5. Defaults to 5.5.
         pre_emphasis_from (float, optional): Pre-emphasis threshold. 
             Defaults to 50.
         pitch_floor (float, optional): Pitch floor for f0 tracking.
@@ -179,6 +182,7 @@ def process_audio_textgrid(
             "n_formants": n_formants,
             "window_length": window_length,
             "time_step" : time_step,
+            "max_number_of_formants": max_number_of_formants,
             "pre_emphasis_from": pre_emphasis_from,
             "pitch_floor": pitch_floor,
             "smoother": smoother,
