@@ -430,7 +430,7 @@ def candidate_spectrograms(
                 marker = "+"
             )
 
-            axs[i, j].set_title(str(round(self.candidates[analysis].maximum_formant)),y=0.95)
+            axs[i, j].set_title(f"{analysis}: {round(self.candidates[analysis].total_error, 5)}",y=0.95)
 
     if file_name:
         mp.savefig(file_name, dpi=dpi, bbox_inches='tight')
