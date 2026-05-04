@@ -45,6 +45,7 @@ class Track:
             n_formants: int = 4,
             window_length: float = 0.05,
             time_step: float = 0.002,
+            max_number_of_formants: float = 5.5,
             pre_emphasis_from: float = 50,
             smoother: Smoother = Smoother(),
             loss_fun: Loss = Loss(),
@@ -62,6 +63,7 @@ class Track:
         self.n_formants = n_formants
         self.window_length = window_length
         self.time_step = time_step
+        self.max_number_of_formants = max_number_of_formants
         self.pre_emphasis_from = pre_emphasis_from
         self.smoother = smoother
         self.loss_fun = loss_fun
@@ -104,6 +106,8 @@ class OneTrack(Track):
             Defaults to 0.025.
         time_step (float, optional): Time step of the formant analyusis window.
             Defaults to 0.002.
+        max_number_of_formants (float, optional): The order of the LPC analysis.
+            Should be a multiple of 0.5. Defaults to 5.5.
         pre_emphasis_from (float, optional): Pre-emphasis threshold.
             Defaults to 50.
         smoother (Smoother, optional): The smoother method to use.
@@ -141,6 +145,7 @@ class OneTrack(Track):
             n_formants: int = 4,
             window_length: float = 0.025,
             time_step: float = 0.002,
+            max_number_of_formants: float = 5.5,
             pre_emphasis_from: float = 50,
             smoother: Smoother = Smoother(method="dct_smooth_regression"),
             loss_fun: Loss = Loss(method = "lmse"),
@@ -155,6 +160,7 @@ class OneTrack(Track):
             n_formants=n_formants,
             window_length=window_length,
             time_step=time_step,
+            max_number_of_formants=max_number_of_formants,
             pre_emphasis_from=pre_emphasis_from,
             smoother=smoother,
             loss_fun=loss_fun,
@@ -182,7 +188,7 @@ class OneTrack(Track):
     def _track_formants(self) -> tuple[npt.NDArray, npt.NDArray, npt.NDArray]:
         formant_obj = self.sound.to_formant_burg(
             time_step = self.time_step,
-            max_number_of_formants = 5.5,
+            max_number_of_formants = self.max_number_of_formants,
             maximum_formant = self.maximum_formant,
             window_length = self.window_length,
             pre_emphasis_from = self.pre_emphasis_from
@@ -454,6 +460,8 @@ class CandidateTracks(Track, Sequence):
             Defaults to 0.025.
         time_step (float, optional): Time step of the formant analyusis window.
             Defaults to 0.002.
+        max_number_of_formants (float, optional): The order of the LPC analysis.
+            Should be a multiple of 0.5. Defaults to 5.5.
         pre_emphasis_from (float, optional): Pre-emphasis threshold.
             Defaults to 50.
         pitch_floor (float, optional): Pitch floor for f0 tracking.
@@ -490,6 +498,7 @@ class CandidateTracks(Track, Sequence):
         n_formants: int = 4,
         window_length: float = 0.025,
         time_step: float = 0.002,
+        max_number_of_formants: float = 5.5,
         pre_emphasis_from: float = 50,
         pitch_floor: float = 75,
         smoother: Smoother = Smoother(),
@@ -505,6 +514,7 @@ class CandidateTracks(Track, Sequence):
             n_formants=n_formants,
             window_length=window_length,
             time_step=time_step,
+            max_number_of_formants=max_number_of_formants,
             pre_emphasis_from=pre_emphasis_from,
             smoother=smoother,
             loss_fun=loss_fun,
@@ -539,6 +549,7 @@ class CandidateTracks(Track, Sequence):
                 "n_formants": self.n_formants,
                 "window_length": self.window_length,
                 "time_step": self.time_step,
+                "max_number_of_formants": self.max_number_of_formants,
                 "pre_emphasis_from": self.pre_emphasis_from,
                 "smoother": self.smoother,
                 "loss_fun": self.loss_fun,
