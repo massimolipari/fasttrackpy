@@ -329,6 +329,7 @@ def candidate_spectrograms(
         self,
         formants:int = 3,
         maximum_frequency:float = 3500,
+        time_step:float = 0.005,
         dynamic_range:float=60,
         figsize:tuple[float, float]=(12,8),
         file_name: Path|None = None,
@@ -346,6 +347,9 @@ def candidate_spectrograms(
         maximum_frequency (float, optional):
             The frequency range the spectrogram and formants
             will be plotted up to. Defaults to 3500.
+        time_step (float, optional):
+            The time step (in s) between analyses in the spectrogram.
+            Defaults to 0.005.
         dynamic_range (float, optional): 
             A all spectrogram values below the dynamic range. 
             will be plotted as white. Defaults to 60.
@@ -362,7 +366,7 @@ def candidate_spectrograms(
 
     spectrogram = self.sound.to_spectrogram(
         maximum_frequency=maximum_frequency,
-        time_step=0.005
+        time_step=time_step
         )
     Time = spectrogram.x_grid()
     Hz = spectrogram.y_grid()

@@ -730,6 +730,9 @@ class CandidateTracks(Track, Sequence):
             maximum_frequency (float, optional):
                 The frequency range the spectrogram and formants
                 will be plotted up to. Defaults to 3500.
+            time_step (float, optional):
+                The time step (in s) between analyses in the spectrogram.
+                Defaults to 0.005.
             dynamic_range (float, optional): 
                 A all spectrogram values below the dynamic range. 
                 will be plotted as white. Defaults to 60.
