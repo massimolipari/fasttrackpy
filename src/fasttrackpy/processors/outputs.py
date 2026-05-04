@@ -391,7 +391,7 @@ def candidate_spectrograms(
             analysis = i*panel_columns+j
 
             if analysis == self.winner_idx:
-                axs[i, j].pcolormesh(Time, Hz, db, vmin=min_shown, cmap='jet')
+                axs[i, j].pcolormesh(Time, Hz, db, vmin=min_shown, cmap='magma')
             else:
                 axs[i, j].pcolormesh(Time, Hz, db, vmin=min_shown, cmap='binary')
 
