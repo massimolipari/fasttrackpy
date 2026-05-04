@@ -30,14 +30,14 @@ if platform.system() == "Windows":
 
 
 
-ptolmap = {"F1" :"#4477AA",
-           "F1_s": "#4477AA",
-           "F2": "#EE6677",
-           "F2_s": "#EE6677",
-           "F3": "#228833",
-           "F3_s": "#228833",
-           "F4": "#CCBB44",
-           "F4_s": "#CCBB44"}
+ptolmap = {"F1" :"#0072B2",
+           "F1_s": "#0072B2",
+           "F2": "#D55E00",
+           "F2_s": "#D55E00",
+           "F3": "#009E73",
+           "F3_s": "#009E73",
+           "F4": "#F0E442",
+           "F4_s": "#F0E442"}
 
 def add_metadata(self, out_df):
     if self.file_name:
